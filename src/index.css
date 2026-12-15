@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+}
+
+/* Administrative Document Typography - Standard Times New Roman according to Decree 30/2020/ND-CP */
+.font-serif,
+.font-times,
+.admin-document,
+.a4-landscape-page,
+#official-document-sheet,
+.admin-table,
+.admin-table td,
+.admin-table th {
+  font-family: "Times New Roman", Times, "Tinos", serif !important;
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Khắc phục hoàn toàn lỗi cách chữ trong tiếng Việt đối với biểu mẫu hành chính */
+.font-serif *,
+.font-times *,
+.a4-landscape-page *,
+#official-document-sheet *,
+.admin-table * {
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm 10mm 8mm 10mm;
+  }
+
+  html, body {
+    background-color: #fff !important;
+    color: #000 !important;
+    font-family: "Times New Roman", Times, "Tinos", serif !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* Hide non-printable app components during print */
+  header,
+  footer,
+  nav,
+  aside,
+  .system-marquee-banner,
+  .print-exclude,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* Allow modal to flow naturally onto A4 page during print */
+  .print-modal-container {
+    position: static !important;
+    display: block !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    max-height: none !important;
+    height: auto !important;
+    width: 100% !important;
+  }
+
+  .print-modal-box {
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  /* Ensure sharp black borders and solid backgrounds */
+  table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+    margin-top: 4px !important;
+  }
+
+  table, th, td {
+    border: 1px solid #000 !important;
+    border-color: #000 !important;
+  }
+
+  th {
+    background-color: #f3f4f6 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  #exact-a4-print-sheet,
+  #official-document-sheet,
+  #official-a4-print-sheet,
+  .a4-landscape-page {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    min-height: auto !important;
+    height: auto !important;
+    background: #fff !important;
+  }
+}
+
+/* Smooth running marquee text animation ("chạy qua chạy lại trên form web của hệ thống") */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-marquee-smooth {
+  display: inline-block;
+  white-space: nowrap;
+  will-change: transform;
+  animation: marquee-scroll 55s linear infinite;
+}
+
+.animate-marquee-smooth:hover {
+  animation-play-state: paused;
+}
+

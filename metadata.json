@@ -1,0 +1,6 @@
+{
+  "name": "Lịch công tác tuần UBND Xã Ba Tơ",
+  "description": "Hệ thống quản lý và hiển thị lịch công tác tuần chuẩn thể thức hành chính của UBND xã Ba Tơ, kết nối và đồng bộ dữ liệu từ Google Drive và Google Sheets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
